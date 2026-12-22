@@ -28,7 +28,7 @@
 
 ## Запуск
 
-Команды выполняются из корня проекта. Для экспериментов использовался Python 3.11 на macOS. При наличии MPS модель запускается на нём, в остальных случаях используется CPU.
+Все Python-скрипты собраны в папке [src](src/). Команды выполняются из корня проекта. Для экспериментов использовался Python 3.11 на macOS. При наличии MPS модель запускается на нём, в остальных случаях используется CPU.
 
 ```bash
 python3.11 -m venv .venv
@@ -44,17 +44,17 @@ python -m jupyter lab Полтавская_Защита_SegFormer.ipynb
 Веса четырёх моделей находятся в `results/`. Каждая команда оценки использует одни и те же тестовые маски размером 256 × 256.
 
 ```bash
-python check_rare_masks.py
-python evaluate_baseline.py
-python evaluate_weighted.py
-python evaluate_weighted_augmentation.py
-python evaluate_rare_sampling.py
+python src/check_rare_masks.py
+python src/evaluate_baseline.py
+python src/evaluate_weighted.py
+python src/evaluate_weighted_augmentation.py
+python src/evaluate_rare_sampling.py
 ```
 
 ### Подготовка данных и обучение
 
-Преобразование цветов в метки выполняет `prepare_masks.py`. Скрипт `split_dataset.py` заново создаёт каталог `DATA_SPLIT` и заменяет существующее разбиение. Для воспроизведения результатов таблицы используйте сохранённый каталог.
+Преобразование цветов в метки выполняет [`prepare_masks.py`](src/prepare_masks.py). Скрипт [`split_dataset.py`](src/split_dataset.py) заново создаёт каталог `DATA_SPLIT` и заменяет существующее разбиение. Для воспроизведения результатов таблицы используйте сохранённый каталог.
 
-Общий цикл находится в `training.py`, загрузчик — в `dataset.py`, оценка — в `evaluation.py`. Начальная модель — [SegFormer-B0 с весами ADE20K](https://huggingface.co/nvidia/segformer-b0-finetuned-ade-512-512). Во всех вариантах использовались три эпохи, AdamW, шаг 0,00005 и размер пакета 1. Для тестирования выбрана эпоха с минимальной потерей на валидации.
+Общий цикл находится в [`training.py`](src/training.py), загрузчик — в [`dataset.py`](src/dataset.py), оценка — в [`evaluation.py`](src/evaluation.py). Начальная модель — [SegFormer-B0 с весами ADE20K](https://huggingface.co/nvidia/segformer-b0-finetuned-ade-512-512). Во всех вариантах использовались три эпохи, AdamW, шаг 0,00005 и размер пакета 1. Для тестирования выбрана эпоха с минимальной потерей на валидации.
 
 Для нового обучения в ноутбуке предусмотрен режим `TRAIN_NEW`. Параметр `variant` принимает значения от 0 до 3 в порядке строк таблицы. Для каждого запуска создаётся отдельная папка. При первом запуске нужен доступ к исходным весам NVIDIA.
