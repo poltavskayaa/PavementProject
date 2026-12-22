@@ -1,0 +1,19 @@
+Dataset Metadata
+Dataset name: PavementDamagesG-7
+Location: Cali, Colombia
+Capture period: 2024–2025
+Imaging device: StereoLabs ZED 2i stereo camera
+Resolution: 1920×1080 pixels
+Format: RGB images (JPG) with corresponding pixel-wise annotation masks (PNG)
+Annotation scheme:
+
+•Longitudinal/Transverse crack — colorRGB (250, 50, 83)
+•Alligator cracking — colorRGB (61, 245, 61)
+•Pothole — colorRGB (42, 125, 209)
+•Pavement marking — colorRGB (245, 147, 49)
+•Drains — colorRGB (115, 51, 128)
+•Patching — colorRGB (250, 250, 55)
+•Background / No damage — colorRGB (0, 0, 0)
+
+Description:
+The images were captured across multiple road segments in Cali, Colombia, under varying lighting and environmental conditions to ensure visual diversity. The ZED 2i camera enabled high-resolution stereo imaging, facilitating annotation. The dataset was curated between 2024 and 2025 as part of a research initiative on automated pavement surface evaluation.

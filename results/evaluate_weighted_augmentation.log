@@ -1,0 +1,27 @@
+W1204 15:22:46.659000 31512 .venv/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/208 [00:00<?, ?it/s]Loading weights: 100%|██████████| 208/208 [00:00<00:00, 9820.63it/s]
+Устройство: mps
+Тестовых изображений: 137
+Учтено пикселей: 8978432
+
+IoU по классам
+Background: 93.65%
+Crack: 27.13%
+Alligator cracking: 4.64%
+Pothole: 36.99%
+Pavement marking: 67.60%
+Drains: 0.00%
+Patching: 0.00%
+
+mIoU с фоном: 32.86%
+mIoU без фона: 22.73%
+Pixel Accuracy: 93.79%
+
+Матрица ошибок (строки — эталон, столбцы — прогноз, порядок классов выше)
+7985160 55229 2257 240239 112406 0 0
+16450 26828 0 174 1 0 0
+46782 186 2399 0 9 0 0
+4311 7 10 152826 0 0 0
+4278 0 0 4781 253420 0 0
+299 0 0 2654 0 0 0
+59599 0 10 8117 0 0 0

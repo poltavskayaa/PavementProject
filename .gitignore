@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+._*
+.env
+.env.*
+*.pem
+*.key
+.idea/
+.vscode/
+~$*
+results/notebook_*/

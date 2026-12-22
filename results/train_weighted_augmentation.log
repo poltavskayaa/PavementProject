@@ -1,0 +1,41 @@
+W1204 15:15:06.308000 31130 .venv/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Устройство: mps
+Пиксели и веса классов:
+Background: 39518250 пикселей, вес 1.0000
+Crack: 197188 пикселей, вес 14.1566
+Alligator cracking: 188760 пикселей, вес 14.4692
+Pothole: 789953 пикселей, вес 7.0729
+Pavement marking: 1286145 пикселей, вес 5.5431
+Drains: 21580 пикселей, вес 42.7930
+Patching: 137772 пикселей, вес 16.9363
+[transformers] You passed `num_labels=7` which is incompatible to the `id2label` map of length `150`.
+Loading weights:   0%|          | 0/208 [00:00<?, ?it/s]Loading weights: 100%|██████████| 208/208 [00:00<00:00, 9240.71it/s]
+[transformers] [1mSegformerForSemanticSegmentation LOAD REPORT[0m from: nvidia/segformer-b0-finetuned-ade-512-512
+Key                           | Status   |                                                                                                     
+------------------------------+----------+-----------------------------------------------------------------------------------------------------
+decode_head.classifier.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([150, 256, 1, 1]) vs model:torch.Size([7, 256, 1, 1])
+decode_head.classifier.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([150]) vs model:torch.Size([7])                      
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+
+Эпоха 1/3
+Weighted train loss: 0.9338
+Weighted validation loss: 0.4872
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 19.82it/s]
+Лучшая модель сохранена в results/weighted_augmentation_3epochs
+
+Эпоха 2/3
+Weighted train loss: 0.4870
+Weighted validation loss: 0.3763
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 17.49it/s]
+Лучшая модель сохранена в results/weighted_augmentation_3epochs
+
+Эпоха 3/3
+Weighted train loss: 0.3774
+Weighted validation loss: 0.3481
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 18.80it/s]
+Лучшая модель сохранена в results/weighted_augmentation_3epochs
+
+Обучение завершено!
+Лучшая weighted validation loss: 0.3480510240686791
